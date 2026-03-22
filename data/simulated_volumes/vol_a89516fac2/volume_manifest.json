@@ -1,0 +1,50 @@
+{
+  "flavor": "NTFS",
+  "created_utc": "2026-03-21T19:52:30.624108+00:00",
+  "paths": [
+    {
+      "rel": "NTFS_ROOT/Archives/bundle.zip",
+      "size": 131
+    },
+    {
+      "rel": "NTFS_ROOT/Archives/stub.rar",
+      "size": 135
+    },
+    {
+      "rel": "NTFS_ROOT/Code/app.py",
+      "size": 78
+    },
+    {
+      "rel": "NTFS_ROOT/Code/utils.js",
+      "size": 21
+    },
+    {
+      "rel": "NTFS_ROOT/Documents/memo.docx",
+      "size": 297
+    },
+    {
+      "rel": "NTFS_ROOT/Documents/notes.txt",
+      "size": 54
+    },
+    {
+      "rel": "NTFS_ROOT/Documents/readme.txt",
+      "size": 59
+    },
+    {
+      "rel": "NTFS_ROOT/Documents/report.pdf",
+      "size": 44
+    },
+    {
+      "rel": "NTFS_ROOT/Media/clip.mp4",
+      "size": 540
+    },
+    {
+      "rel": "NTFS_ROOT/Media/photo.png",
+      "size": 64
+    },
+    {
+      "rel": "NTFS_ROOT/Media/thumb.jpg",
+      "size": 22
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- If you open this page from Live Server / another port, set the API origin (no trailing slash): -->
+  <meta name="udr-api-base" content="" />
+  <title>Universal Data Recovery &amp; Forensic Analysis</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="layout">
+    <header class="header">
+      <div>
+        <h1>Universal Data Recovery</h1>
+        <p class="subtitle">Forensic analysis &amp; multi-engine recovery dashboard</p>
+      </div>
+      <span class="badge" id="healthBadge">Checking…</span>
+    </header>
+
+    <section class="panel">
+      <h2>Scan configuration</h2>
+      <div class="grid">
+        <label class="field field-full">
+          <span>Scan target (drive, folder, or file)</span>
+          <div class="path-row">
+            <select id="driveQuickPick" class="drive-quick" aria-label="Quick select drive or volume">
+              <option value="">— Quick: pick drive / volume —</option>
+            </select>
+            <input type="text" id="scanPath" placeholder="Or type a path, or use Browse…" />
+            <div class="browse-actions">
+              <button type="button" class="btn" id="btnBrowseFolder" title="Windows folder dialog (runs on server PC)">Browse folder…</button>
+              <button type="button" class="btn" id="btnBrowseFile" title="Choose a file (e.g. .bin image)">Browse file…</button>
+            </div>
+          </div>
+          <p class="hint">Drive list uses detected volumes. Browse opens a system dialog on the computer where the Python server is running (use <strong>localhost</strong>).</p>
+        </label>
+        <label class="field">
+          <span>Recovery method</span>
+          <select id="method">
+            <option value="internal">Internal (signature carve)</option>
+            <option value="external">External tool probe (PhotoRec)</option>
+            <option value="hybrid">Hybrid (internal + external)</option>
+          </select>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="forensic" />
+          <span>Forensic mode (read-only source, integrity log, hashes)</span>
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btnRecover">Start recovery</button>
+        <button type="button" class="btn" id="btnDrives">Refresh drives</button>
+        <button type="button" class="btn" id="btnTools">Check external tools</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Data loss simulation</h2>
+      <div class="grid slim">
+        <label class="field">
+          <span>Virtual FS</span>
+          <select id="simFlavor">
+            <option value="NTFS">NTFS (simulated)</option>
+            <option value="FAT32">FAT32 (simulated)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Scenario</span>
+          <select id="simScenario">
+            <option value="">None (populate only)</option>
+            <option value="normal_delete">Normal delete</option>
+            <option value="permanent_delete">Permanent delete</option>
+            <option value="quick_format">Quick format + slack dump</option>
+            <option value="partial_overwrite">Partial overwrite</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" class="btn secondary" id="btnSimulate">Create simulated volume</button>
+      <pre class="log" id="simLog"></pre>
+    </section>
+
+    <section class="panel">
+      <h2>Progress</h2>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p class="status" id="jobStatus">Idle</p>
+      <div class="actions">
+        <button type="button" class="btn" id="btnReport" disabled>Generate report (TXT/PDF)</button>
+      </div>
+    </section>
+
+    <section class="panel split">
+      <div>
+        <h2>Recovered files</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ext</th>
+                <th>Status</th>
+                <th>Size</th>
+                <th>Path</th>
+              </tr>
+            </thead>
+            <tbody id="fileTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2>Analytics</h2>
+        <canvas id="chartTypes" height="220"></canvas>
+        <ul class="stats" id="statsList"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Connected drives</h2>
+      <ul id="driveList" class="drive-list"></ul>
+    </section>
+
+    <footer class="footer">
+      <span>Internal engine uses magic-byte carving; pair with PhotoRec/TestDisk for production workloads.</span>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("api");
+        if (q) sessionStorage.setItem("udr_api_base", q.replace(/\/$/, ""));
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Timestamps and metadata are logged in forensic mode.

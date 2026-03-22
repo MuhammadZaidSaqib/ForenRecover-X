@@ -1,0 +1,75 @@
+========================================================================
+Universal Data Recovery & Forensic Analysis — Report
+Generated (UTC): 2026-03-21T19:52:49.236212+00:00
+========================================================================
+
+[job]
+{
+  "id": "990afaae1b5943878e52d3209b8a8ae8",
+  "status": "completed",
+  "progress": 1.0,
+  "message": "Done",
+  "errors": []
+}
+
+[result]
+{
+  "carved": [
+    {
+      "path": "C:\\Task 3\\universal-data-recovery\\data\\recovered\\990afaae1b5943878e52d3209b8a8ae8\\documents\\carved_docx_1baeff842947.docx",
+      "ext": "docx",
+      "size": 2413,
+      "offset_start": 0,
+      "md5": "0ab1eff382b653703096f7eca119e009",
+      "sha256": "e598f0e9e92a6a4e5bff85d49435a34c8b5f53a278bbb34aa2419ed8074612d4",
+      "status": "recovered",
+      "mime_hint": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "notes": ""
+    },
+    {
+      "path": "C:\\Task 3\\universal-data-recovery\\data\\recovered\\990afaae1b5943878e52d3209b8a8ae8\\documents\\carved_docx_31997ab47f59.docx",
+      "ext": "docx",
+      "size": 82,
+      "offset_start": 2413,
+      "md5": "e2acad5ccbc9f515f5ffa7955032d0d0",
+      "sha256": "024d25385228769ffb8de21897a36922dc20d868587a18fdc2eb573881b8f223",
+      "status": "recovered",
+      "mime_hint": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "notes": ""
+    },
+    {
+      "path": "C:\\Task 3\\universal-data-recovery\\data\\recovered\\990afaae1b5943878e52d3209b8a8ae8\\documents\\carved_docx_8b3461ef82c4.docx",
+      "ext": "docx",
+      "size": 4582,
+      "offset_start": 2495,
+      "md5": "a8423b4cf4b2c0dd1c5d2bd2edf20404",
+      "sha256": "649e38695321d05371c2778d57abcb7d464ee03f1fde1e0bdd58f8bafabf45a3",
+      "status": "recovered",
+      "mime_hint": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "notes": ""
+    }
+  ],
+  "errors": [
+    "OPEN read_only=True path=C:\\Task 3\\universal-data-recovery\\data\\simulated_volumes\\vol_a89516fac2\\synthetic_image.bin size=7077"
+  ],
+  "analytics": {
+    "total_recovered": 3,
+    "by_status": {
+      "recovered": 3
+    },
+    "by_extension": {
+      "docx": 3
+    },
+    "recovery_rate_percent": 100.0,
+    "bytes_scanned": 7077,
+    "sectors_approx": 13,
+    "elapsed_sec": 0.095,
+    "success_probability_estimate": 100.0,
+    "fragmentation_signal": 0.0,
+    "suspect_files": []
+  },
+  "external": {},
+  "started_at": "2026-03-21T19:52:39.581558+00:00",
+  "finished_at": "2026-03-21T19:52:39.675329+00:00",
+  "output_dir": "C:\\Task 3\\universal-data-recovery\\data\\recovered\\990afaae1b5943878e52d3209b8a8ae8"
+}
